@@ -1,0 +1,38 @@
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #edf2f7;
+  padding: 24px;
+}
+
+.status-card {
+  width: 100%;
+  max-width: 520px;
+  padding: 40px;
+  border-radius: 12px;
+  background-color: white;
+  color: #142d53;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.status-card h1 {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.status-card h3 {
+  font-weight: 400;
+}
+
+.success {
+  color: #16803d;
+  font-weight: 600;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+}
