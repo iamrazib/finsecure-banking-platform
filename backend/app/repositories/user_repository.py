@@ -15,23 +15,33 @@ class UserRepository:
         self.db = db
 
 
+    def base_query(self):
+
+        return select(User).options(
+            selectinload(User.roles)
+            .selectinload(Role.permissions)
+        )
+
+
     def get_by_id(
         self,
-        user_id: int
+        user_id: int,
+        lock_for_update: bool = False
     ) -> User | None:
 
-        statement = (
-
-            select(User)
-
-            .options(
-                selectinload(User.roles)
-                .selectinload(Role.permissions)
-            )
-
-            .where(User.id == user_id)
-
+        statement = self.base_query().where(
+            User.id == user_id
         )
+
+        if lock_for_update:
+
+            statement = statement.with_hint(
+                User,
+                "WITH (UPDLOCK, ROWLOCK)",
+                dialect_name="mssql"
+            ).execution_options(
+                populate_existing=True
+            )
 
         return self.db.scalar(statement)
 
@@ -42,17 +52,8 @@ class UserRepository:
         lock_for_update: bool = False
     ) -> User | None:
 
-        statement = (
-
-            select(User)
-
-            .options(
-                selectinload(User.roles)
-                .selectinload(Role.permissions)
-            )
-
-            .where(User.username == username)
-
+        statement = self.base_query().where(
+            User.username == username
         )
 
         if lock_for_update:
@@ -61,6 +62,8 @@ class UserRepository:
                 User,
                 "WITH (UPDLOCK, ROWLOCK)",
                 dialect_name="mssql"
+            ).execution_options(
+                populate_existing=True
             )
 
         return self.db.scalar(statement)
@@ -90,8 +93,11 @@ class UserRepository:
     def get_roles(self, user: User) -> list[str]:
 
         return sorted({
+
             role.name
+
             for role in user.roles
+
             if role.is_active
         })
 
@@ -112,6 +118,7 @@ class UserRepository:
             for permission in role.permissions
 
             if permission.is_active
+
         }
 
         return sorted(permissions)

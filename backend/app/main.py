@@ -1,60 +1,193 @@
 import logging
 
-from fastapi import FastAPI, HTTPException
+from fastapi import (
+    FastAPI,
+    Request,
+    HTTPException
+)
+
+from fastapi.responses import JSONResponse
+
 from fastapi.middleware.cors import CORSMiddleware
 
 from sqlalchemy import text
+
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.db.session import engine
 from app.core.config import settings
+
+from app.core.exceptions import (
+
+    AuthenticationError,
+
+    AuthorizationError
+
+)
+
+from app.db.session import engine
+
+from app.api.v1.auth import router as auth_router
+
+from app.api.v1.access_test import (
+    router as access_test_router
+)
 
 
 logger = logging.getLogger(__name__)
 
+
 app = FastAPI(
+
     title="FinSecure Banking API",
+
     description=(
         "Secure Digital Banking Transaction "
         "Management System"
     ),
+
     version=settings.APP_VERSION
+
 )
 
-origins = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173"
-]
+
+# CORS configuration
 
 app.add_middleware(
+
     CORSMiddleware,
-    allow_origins=origins,
-    allow_credentials=False,
-    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
-    allow_headers=["Authorization", "Content-Type"]
+
+    allow_origins=[
+
+        settings.FRONTEND_ORIGIN,
+
+        settings.BACKEND_ORIGIN
+
+    ],
+
+    allow_credentials=True,
+
+    allow_methods=[
+
+        "GET",
+
+        "POST",
+
+        "PUT",
+
+        "PATCH",
+
+        "DELETE"
+
+    ],
+
+    allow_headers=[
+
+        "Authorization",
+
+        "Content-Type",
+
+        "Idempotency-Key"
+
+    ]
+
 )
+
+
+# Global authentication exception handler
+
+@app.exception_handler(AuthenticationError)
+async def authentication_exception_handler(
+
+    request: Request,
+
+    exc: AuthenticationError
+
+):
+
+    return JSONResponse(
+
+        status_code=401,
+
+        content={
+            "detail": exc.message
+        },
+
+        headers={
+
+            "WWW-Authenticate": "Bearer",
+
+            "Cache-Control": "no-store"
+
+        }
+
+    )
+
+
+# Global authorization exception handler
+
+@app.exception_handler(AuthorizationError)
+async def authorization_exception_handler(
+
+    request: Request,
+
+    exc: AuthorizationError
+
+):
+
+    return JSONResponse(
+
+        status_code=403,
+
+        content={
+            "detail": exc.message
+        }
+
+    )
+
+
+# Register authentication endpoints
+
+app.include_router(auth_router)
+
+
+# Development-only access test endpoints
+
+if settings.APP_ENV == "development":
+
+    app.include_router(access_test_router)
 
 
 @app.get("/")
 def root():
+
     return {
-        "application": "FinSecure",
+
+        "application": settings.APP_NAME,
+
         "message": "Welcome to FinSecure Banking API",
+
         "version": settings.APP_VERSION
+
     }
 
 
 @app.get("/health/live", tags=["Health"])
 def health_check():
+
     return {
+
         "status": "healthy",
+
         "service": "FinSecure Backend"
+
     }
+
 
 @app.get("/health/ready", tags=["Health"])
 def database_health_check():
 
     try:
+
         with engine.connect() as connection:
 
             connection.execute(
@@ -62,10 +195,15 @@ def database_health_check():
             )
 
         return {
+
             "status": "healthy",
+
             "database": "connected",
+
             "service": settings.APP_NAME
+
         }
+
 
     except SQLAlchemyError:
 
@@ -74,7 +212,9 @@ def database_health_check():
         )
 
         raise HTTPException(
+
             status_code=503,
+
             detail="Database connection unavailable"
+
         )
-    

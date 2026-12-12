@@ -76,7 +76,14 @@ class Settings(BaseSettings):
             )
 
         return value
-    
+
+    # Cookie settings
+    REFRESH_COOKIE_NAME: str = "finsecure_refresh"
+    COOKIE_SECURE: bool = False
+
+    # Application origins
+    FRONTEND_ORIGIN: str = "http://127.0.0.1:5173"
+    BACKEND_ORIGIN: str = "http://127.0.0.1:8000"
 
     model_config = SettingsConfigDict(
         env_file=BASE_DIR / ".env",

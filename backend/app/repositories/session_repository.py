@@ -1,4 +1,6 @@
-from sqlalchemy import select
+from datetime import datetime
+
+from sqlalchemy import select, update
 
 from sqlalchemy.orm import Session
 
@@ -26,13 +28,25 @@ class SessionRepository:
 
     def get_by_id(
         self,
-        session_id: str
+        session_id: str,
+        lock_for_update: bool = False
     ) -> UserSession | None:
 
-        return self.db.get(
-            UserSession,
-            session_id
+        statement = select(UserSession).where(
+            UserSession.id == session_id
         )
+
+        if lock_for_update:
+
+            statement = statement.with_hint(
+                UserSession,
+                "WITH (UPDLOCK, ROWLOCK)",
+                dialect_name="mssql"
+            ).execution_options(
+                populate_existing=True
+            )
+
+        return self.db.scalar(statement)
 
 
     def get_by_refresh_token_hash(
@@ -54,6 +68,35 @@ class SessionRepository:
                 UserSession,
                 "WITH (UPDLOCK, ROWLOCK)",
                 dialect_name="mssql"
+            ).execution_options(
+                populate_existing=True
             )
 
         return self.db.scalar(statement)
+
+
+    def revoke_all_user_sessions(
+        self,
+        user_id: int,
+        revoked_at: datetime,
+        reason: str
+    ):
+
+        statement = (
+
+            update(UserSession)
+
+            .where(
+                UserSession.user_id == user_id,
+                UserSession.is_revoked.is_(False)
+            )
+
+            .values(
+                is_revoked=True,
+                revoked_at=revoked_at,
+                revoked_reason=reason
+            )
+
+        )
+
+        self.db.execute(statement)
