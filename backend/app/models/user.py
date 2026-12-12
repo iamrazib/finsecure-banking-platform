@@ -102,3 +102,7 @@ class User(Base):
         secondary="UserRoles",
         back_populates="users"
     )
+
+    sessions: Mapped[list["UserSession"]] = relationship(
+        back_populates="user"
+    )
