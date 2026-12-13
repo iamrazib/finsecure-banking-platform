@@ -6,12 +6,31 @@ from app.models.role import Role
 from app.models.permission import Permission
 from app.models.user_session import UserSession
 
+from app.models.customer import Customer
+from app.models.account import Account
+
+from app.models.user_account_access import (
+    UserAccountAccess
+)
+
+from app.models.transaction_limit import (
+    TransactionLimit
+)
+
 
 __all__ = [
+
     "User",
     "Role",
     "Permission",
     "UserSession",
+
+    "Customer",
+    "Account",
+    "UserAccountAccess",
+    "TransactionLimit",
+
     "user_roles",
-    "role_permissions"
+    "role_permissions",
+
 ]

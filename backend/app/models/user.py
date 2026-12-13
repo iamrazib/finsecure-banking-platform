@@ -106,3 +106,9 @@ class User(Base):
     sessions: Mapped[list["UserSession"]] = relationship(
         back_populates="user"
     )
+    
+    account_access: Mapped[
+        list["UserAccountAccess"]
+    ] = relationship(
+        back_populates="user"
+    )
