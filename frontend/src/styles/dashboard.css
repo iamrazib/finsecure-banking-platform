@@ -1,0 +1,240 @@
+.dashboard-page {
+    min-height: 100vh;
+    background: #f1f5f9;
+}
+
+.dashboard-header {
+    min-height: 70px;
+    background: #102c4c;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 5%;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.dashboard-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.logout-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    margin-left: 12px;
+    border-radius: 7px;
+    border: 1px solid
+        rgba(255, 255, 255, 0.25);
+    background: transparent;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+.logout-button:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.logout-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.dashboard-content {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 36px 24px;
+}
+
+.welcome-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-radius: 14px;
+    padding: 34px;
+    color: #ffffff;
+    background: linear-gradient(
+        120deg,
+        #102c4c,
+        #245780
+    );
+    margin-bottom: 26px;
+}
+
+.welcome-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #c6dcee;
+}
+
+.welcome-card h1 {
+    margin: 14px 0 10px;
+    font-size: 30px;
+}
+
+.welcome-card p {
+    color: #d7e5f0;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+.welcome-card > svg {
+    flex-shrink: 0;
+    color: #b6dce9;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+.info-card {
+    background: #ffffff;
+    border: 1px solid #e0e7ef;
+    border-radius: 12px;
+    padding: 26px;
+}
+
+.info-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #153c65;
+    margin-bottom: 18px;
+}
+
+.info-heading h2 {
+    font-size: 19px;
+    margin: 0;
+}
+
+.profile-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 14px;
+}
+
+.profile-row > span {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.profile-row strong {
+    color: #20354e;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.role-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+}
+
+.role-tag {
+    color: #245780;
+    background: #e7f0f8;
+    padding: 5px 10px;
+    font-size: 11px;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+.permission-description {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.permission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.permission-list > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #334155;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.permission-list svg {
+    color: #16805d;
+    flex-shrink: 0;
+}
+
+.session-notice {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #ffffff;
+    border: 1px solid #dce8e1;
+    padding: 20px;
+    border-radius: 10px;
+    color: #166544;
+}
+
+.session-notice svg {
+    flex-shrink: 0;
+}
+
+.session-notice p {
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.dashboard-error {
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    color: #b42332;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 760px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-card {
+        padding: 24px;
+    }
+
+    .welcome-card h1 {
+        font-size: 23px;
+    }
+
+    .welcome-card > svg {
+        display: none;
+    }
+}
