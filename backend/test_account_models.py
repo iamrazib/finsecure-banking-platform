@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select, true
 
 from sqlalchemy.orm import selectinload
 
@@ -127,9 +127,9 @@ def test_account_models():
 
                 UserAccountAccess.user_id == maker.id,
 
-                UserAccountAccess.is_active.is_(True),
+                UserAccountAccess.is_active == true(),
 
-                UserAccountAccess.can_view.is_(True)
+                UserAccountAccess.can_view == true()
 
             )
 

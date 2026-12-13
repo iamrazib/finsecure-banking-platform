@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import select, update
+from sqlalchemy import select, update, false
 
 from sqlalchemy.orm import Session
 
@@ -87,14 +87,21 @@ class SessionRepository:
             update(UserSession)
 
             .where(
+
                 UserSession.user_id == user_id,
-                UserSession.is_revoked.is_(False)
+
+                UserSession.is_revoked == false()
+
             )
 
             .values(
+
                 is_revoked=True,
+
                 revoked_at=revoked_at,
+
                 revoked_reason=reason
+
             )
 
         )
