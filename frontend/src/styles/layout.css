@@ -1,0 +1,366 @@
+.bank-layout {
+    --sidebar-width: 260px;
+    min-height: 100vh;
+    background: #f1f5f9;
+}
+
+.bank-layout.sidebar-collapsed {
+    --sidebar-width: 78px;
+}
+
+/* Sidebar */
+
+.bank-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sidebar-width);
+    background: #102c4c;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: width 0.2s ease;
+}
+
+.sidebar-brand {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 20px 24px;
+    font-size: 24px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.sidebar-brand svg {
+    flex-shrink: 0;
+}
+
+.sidebar-collapse {
+    align-self: flex-end;
+    margin: 0 15px 15px;
+    padding: 7px;
+    border: 1px solid #3b5570;
+    border-radius: 6px;
+    background: transparent;
+    color: #c5d4e3;
+    cursor: pointer;
+}
+
+.sidebar-section-label {
+    color: #9fb4ca;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    padding: 10px 24px 14px;
+    white-space: nowrap;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0 12px 20px;
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sidebar-link {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 15px;
+    text-decoration: none;
+    border-radius: 7px;
+    color: #c5d4e3;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.sidebar-link svg {
+    flex-shrink: 0;
+}
+
+.sidebar-link:hover {
+    background: #1b3e60;
+    color: #ffffff;
+}
+
+.sidebar-link.active {
+    background: #2e5378;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-top: 1px solid #34506b;
+}
+
+.user-avatar {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #e4edf6;
+    color: #153c65;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sidebar-footer .user-avatar {
+    background: #315b83;
+    color: #ffffff;
+}
+
+.sidebar-user-details,
+.navbar-user-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar-user-details strong {
+    font-size: 14px;
+}
+
+.sidebar-user-details small {
+    color: #a8bfd5;
+    font-size: 11px;
+}
+
+/* Collapsed sidebar */
+
+.bank-sidebar.is-collapsed .sidebar-text,
+.bank-sidebar.is-collapsed .sidebar-section-label,
+.bank-sidebar.is-collapsed .sidebar-user-details {
+    display: none;
+}
+
+.bank-sidebar.is-collapsed .sidebar-brand,
+.bank-sidebar.is-collapsed .sidebar-link {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Main workspace */
+
+.bank-main {
+    margin-left: var(--sidebar-width);
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left 0.2s ease;
+}
+
+.bank-content {
+    flex: 1;
+    min-width: 0;
+    padding: 28px;
+}
+
+/* Top navigation */
+
+.bank-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 28px;
+    background: #ffffff;
+    border-bottom: 1px solid #e0e7ef;
+}
+
+.navbar-left,
+.navbar-right,
+.navbar-breadcrumb,
+.navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.navbar-menu-button {
+    border: none;
+    background: transparent;
+    color: #153c65;
+    padding: 7px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+}
+
+.navbar-breadcrumb {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.navbar-breadcrumb strong {
+    color: #153c65;
+}
+
+.navbar-profile {
+    color: #20354e;
+    text-decoration: none;
+}
+
+.navbar-user-details strong {
+    font-size: 13px;
+}
+
+.navbar-user-details small {
+    font-size: 10px;
+    color: #64748b;
+}
+
+.navbar-logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid #d9e2ec;
+    background: #ffffff;
+    color: #153c65;
+    padding: 10px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.navbar-logout:hover {
+    background: #f1f5f9;
+}
+
+.navbar-logout:disabled {
+    opacity: 0.6;
+}
+
+.navbar-error {
+    position: absolute;
+    top: 100%;
+    right: 20px;
+    padding: 15px;
+    color: #b42332;
+    background: #fff1f2;
+    border: 1px solid #fecdd3;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Footer */
+
+.bank-footer {
+    background: #ffffff;
+    color: #64748b;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 28px;
+    border-top: 1px solid #e0e7ef;
+    font-size: 12px;
+}
+
+.mobile-overlay {
+    display: none;
+}
+
+/* Responsive navigation */
+
+@media (max-width: 900px) {
+
+    .bank-layout,
+    .bank-layout.sidebar-collapsed {
+        --sidebar-width: 260px;
+    }
+
+    .bank-sidebar {
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .bank-sidebar.is-mobile-open {
+        transform: translateX(0);
+    }
+
+    .bank-sidebar.is-collapsed .sidebar-text,
+    .bank-sidebar.is-collapsed .sidebar-section-label,
+    .bank-sidebar.is-collapsed .sidebar-user-details {
+        display: revert;
+    }
+
+    .bank-sidebar.is-collapsed .sidebar-link,
+    .bank-sidebar.is-collapsed .sidebar-brand {
+        justify-content: flex-start;
+        padding-left: 15px;
+    }
+
+    .bank-main {
+        margin-left: 0;
+    }
+
+    .mobile-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 950;
+        border: none;
+        background: rgba(15, 23, 42, 0.45);
+    }
+
+    .bank-content {
+        padding: 20px;
+    }
+
+    .bank-navbar {
+        padding: 12px 18px;
+    }
+
+    .navbar-user-details {
+        display: none;
+    }
+}
+
+@media (max-width: 540px) {
+
+    .navbar-breadcrumb > span {
+        display: none;
+    }
+
+    .navbar-logout > span {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 8px;
+    }
+
+    .bank-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .bank-content {
+        padding: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .bank-sidebar,
+    .bank-main {
+        transition: none;
+    }
+}

@@ -1,264 +1,290 @@
-import { useState } from "react";
-
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 
 import {
-  Landmark,
-  LogOut,
+  Wallet,
+  Clock3,
+  CircleCheck,
+  CircleX,
+  Activity,
+  Server,
+  Database,
   ShieldCheck,
-  UserRound,
-  CheckCircle2,
-  KeyRound,
-  LoaderCircle,
+  RefreshCw,
 } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
+import axiosClient from "../api/axiosClient";
 
 import "../styles/dashboard.css";
 
+type ServiceStatus =
+  | "Checking"
+  | "Connected"
+  | "Unavailable";
+
+const statistics = [
+  {
+    title: "Transaction Volume",
+    icon: Wallet,
+    theme: "blue",
+  },
+  {
+    title: "Pending Approvals",
+    icon: Clock3,
+    theme: "amber",
+  },
+  {
+    title: "Successful Transactions",
+    icon: CircleCheck,
+    theme: "green",
+  },
+  {
+    title: "Rejected Transactions",
+    icon: CircleX,
+    theme: "red",
+  },
+];
 
 export default function Dashboard() {
 
-  const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
 
-  const { user, logout } = useAuth();
+  const [apiStatus, setApiStatus] =
+    useState<ServiceStatus>("Checking");
 
-  const [loggingOut, setLoggingOut] =
-    useState(false);
+  const [dbStatus, setDbStatus] =
+    useState<ServiceStatus>("Checking");
 
-  const [error, setError] = useState("");
+  const [refreshCount, setRefreshCount] =
+    useState(0);
 
+  useEffect(() => {
 
-  async function handleLogout() {
+    const controller = new AbortController();
 
-    if (loggingOut) return;
-
-    setLoggingOut(true);
-
-    setError("");
-
-    try {
-
-      await logout();
-
-      navigate("/login", {
-        replace: true,
+    axiosClient
+      .get("/health/live", {
+        signal: controller.signal,
+      })
+      .then((response) => {
+        if (!controller.signal.aborted) {
+          setApiStatus(
+            response.data.status === "healthy"
+              ? "Connected"
+              : "Unavailable"
+          );
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setApiStatus("Unavailable");
+        }
       });
 
-    } catch {
+    axiosClient
+      .get("/health/ready", {
+        signal: controller.signal,
+      })
+      .then((response) => {
+        if (!controller.signal.aborted) {
+          setDbStatus(
+            response.data.database === "connected"
+              ? "Connected"
+              : "Unavailable"
+          );
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) {
+          setDbStatus("Unavailable");
+        }
+      });
 
-      setError(
-        "Unable to complete secure logout. " +
-        "Please try again."
-      );
+    return () => controller.abort();
 
-    } finally {
+  }, [refreshCount]);
 
-      setLoggingOut(false);
-    }
+  function refreshStatus() {
+
+    setApiStatus("Checking");
+
+    setDbStatus("Checking");
+
+    setRefreshCount(
+      (previous) => previous + 1
+    );
   }
 
+  const services = [
+    {
+      name: "FastAPI Backend",
+      icon: Server,
+      status: apiStatus,
+    },
+    {
+      name: "SQL Server Database",
+      icon: Database,
+      status: dbStatus,
+    },
+    {
+      name: "Local Authentication State",
+      icon: ShieldCheck,
+      status: isAuthenticated
+        ? "Connected"
+        : "Unavailable",
+    },
+  ];
 
   return (
+    <section>
 
-    <div className="dashboard-page">
+      <div className="workspace-heading">
 
-      <header className="dashboard-header">
+        <h1>Banking Overview</h1>
 
-        <div className="dashboard-brand">
+        <p>
+          Welcome, {user?.full_name}.
+          Here is your banking workspace.
+        </p>
 
-          <Landmark size={28} />
+      </div>
 
-          <span>FinSecure</span>
+      <div className="statistics-grid">
 
-        </div>
+        {statistics.map((item) => {
 
-        <div className="dashboard-user">
+          const Icon = item.icon;
 
-          <UserRound size={20} />
+          return (
+            <article
+              className="stat-card"
+              key={item.title}
+            >
 
-          <span>{user?.username}</span>
+              <div className="stat-card-header">
 
-          <button
-            className="logout-button"
-            onClick={handleLogout}
-            disabled={loggingOut}
-          >
+                <span>{item.title}</span>
 
-            {loggingOut
-              ? <LoaderCircle
-                  size={18}
-                  className="spinner"
-                />
-              : <LogOut size={18} />
-            }
-
-            {loggingOut
-              ? "Signing out..."
-              : "Logout"
-            }
-
-          </button>
-
-        </div>
-
-      </header>
-
-
-      <main className="dashboard-content">
-
-        {error && (
-
-          <p
-            className="dashboard-error"
-            role="alert"
-          >
-            {error}
-          </p>
-        )}
-
-
-        <section className="welcome-card">
-
-          <div>
-
-            <span className="welcome-label">
-              FINSECURE DIGITAL BANKING
-            </span>
-
-            <h1>
-              Welcome, {user?.full_name}
-            </h1>
-
-            <p>
-              You have successfully signed in
-              to your banking workspace.
-            </p>
-
-          </div>
-
-          <ShieldCheck size={54} />
-
-        </section>
-
-
-        <div className="dashboard-grid">
-
-          <section className="info-card">
-
-            <div className="info-heading">
-
-              <UserRound size={22} />
-
-              <h2>User Profile</h2>
-
-            </div>
-
-            <div className="profile-row">
-              <span>User ID</span>
-              <strong>{user?.id}</strong>
-            </div>
-
-            <div className="profile-row">
-              <span>Username</span>
-              <strong>{user?.username}</strong>
-            </div>
-
-            <div className="profile-row">
-              <span>Full name</span>
-              <strong>{user?.full_name}</strong>
-            </div>
-
-            <div className="profile-row">
-              <span>Email</span>
-              <strong>{user?.email}</strong>
-            </div>
-
-            <div className="profile-row">
-              <span>Assigned roles</span>
-
-              <div className="role-list">
-
-                {user?.roles.map((role) => (
-
-                  <span
-                    className="role-tag"
-                    key={role}
-                  >
-                    {role}
-                  </span>
-
-                ))}
+                <div
+                  className={`stat-icon ${item.theme}`}
+                >
+                  <Icon size={22} />
+                </div>
 
               </div>
-            </div>
 
-          </section>
+              <h2>—</h2>
 
+              <small>
+                Transaction module pending
+              </small>
 
-          <section className="info-card">
+            </article>
+          );
+        })}
 
-            <div className="info-heading">
+      </div>
 
-              <KeyRound size={22} />
+      <div className="overview-grid">
 
-              <h2>Assigned Permissions</h2>
+        <article className="info-card">
 
-            </div>
+          <div className="info-heading">
 
-            <p className="permission-description">
+            <Activity size={22} />
 
-              The following permissions are
-              assigned to your current profile.
+            <h2>Transaction Activity</h2>
 
-            </p>
+          </div>
 
-            <div className="permission-list">
+          <div className="empty-chart">
 
-              {user?.permissions.map(
-                (permission) => (
+            <Activity size={44} />
 
-                  <div key={permission}>
-
-                    <CheckCircle2 size={17} />
-
-                    <span>
-                      {permission}
-                    </span>
-
-                  </div>
-
-                )
-              )}
-
-            </div>
-
-          </section>
-
-        </div>
-
-
-        <section className="session-notice">
-
-          <ShieldCheck size={24} />
-
-          <div>
-
-            <strong>
-              Authenticated Session
-            </strong>
+            <h3>No transaction data available</h3>
 
             <p>
-              Identity and permissions were
-              retrieved from the FinSecure API.
+              Transaction analytics will become
+              available when the transaction
+              module is connected.
             </p>
 
           </div>
 
-        </section>
+        </article>
 
-      </main>
+        <article className="info-card">
 
-    </div>
+          <div className="status-card-heading">
+
+            <div className="info-heading">
+              <ShieldCheck size={22} />
+              <h2>System Status</h2>
+            </div>
+
+            <button
+              type="button"
+              className="status-refresh"
+              onClick={refreshStatus}
+              aria-label="Refresh system status"
+            >
+              <RefreshCw size={18} />
+            </button>
+
+          </div>
+
+          {services.map((service) => {
+
+            const Icon = service.icon;
+
+            return (
+              <div
+                className="service-row"
+                key={service.name}
+              >
+
+                <Icon size={20} />
+
+                <span>{service.name}</span>
+
+                <small
+                  className={`service-status ${
+                    service.status.toLowerCase()
+                  }`}
+                >
+                  {service.status}
+                </small>
+
+              </div>
+            );
+          })}
+
+        </article>
+
+      </div>
+
+      <article className="info-card recent-card">
+
+        <div className="info-heading">
+
+          <Clock3 size={22} />
+
+          <h2>Recent Transactions</h2>
+
+        </div>
+
+        <div className="empty-chart compact">
+
+          <p>
+            Transaction history will appear here
+            after the banking transaction module
+            is implemented.
+          </p>
+
+        </div>
+
+      </article>
+
+    </section>
   );
 }
