@@ -1,3 +1,14 @@
+import { useState } from "react";
+
+import {
+  RefreshCw,
+  LoaderCircle,
+} from "lucide-react";
+
+import {
+  getApiErrorMessage,
+} from "../api/apiError";
+
 import {
   UserRound,
   KeyRound,
@@ -10,7 +21,57 @@ import "../styles/dashboard.css";
 
 export default function Profile() {
 
-  const { user } = useAuth();
+  const {
+    user,
+    refreshSession,
+  } = useAuth();
+
+
+  const [refreshing, setRefreshing] =
+    useState(false);
+
+
+  const [message, setMessage] =
+    useState("");
+
+
+  const [error, setError] =
+    useState("");
+
+
+  async function handleRefreshPermissions() {
+
+    if (refreshing) return;
+
+
+    setRefreshing(true);
+
+    setMessage("");
+
+    setError("");
+
+
+    try {
+
+      await refreshSession();
+
+      setMessage(
+        "Your profile and permissions have been updated."
+      );
+
+
+    } catch (err: unknown) {
+
+      setError(
+        getApiErrorMessage(err)
+      );
+
+
+    } finally {
+
+      setRefreshing(false);
+    }
+  }
 
   return (
     <section>
@@ -25,6 +86,77 @@ export default function Profile() {
         </p>
 
       </div>
+
+      <div className="profile-toolbar">
+
+        <button
+
+          type="button"
+
+          className="profile-refresh-button"
+
+          disabled={refreshing}
+
+          onClick={handleRefreshPermissions}
+
+        >
+
+          {refreshing
+
+            ? <LoaderCircle
+                size={18}
+                className="spinner"
+              />
+
+            : <RefreshCw size={18} />
+
+          }
+
+          {refreshing
+
+            ? "Refreshing..."
+
+            : "Refresh Permissions"
+
+          }
+
+        </button>
+
+      </div>
+
+
+      {message && (
+
+        <div
+
+          className="profile-success"
+
+          role="status"
+
+        >
+
+          {message}
+
+        </div>
+
+      )}
+
+
+      {error && (
+
+        <div
+
+          className="dashboard-error"
+
+          role="alert"
+
+        >
+
+          {error}
+
+        </div>
+
+      )}
 
       <div className="dashboard-grid">
 

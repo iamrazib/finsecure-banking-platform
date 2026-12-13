@@ -1,7 +1,10 @@
 import {
   Navigate,
   Outlet,
+  Link,
 } from "react-router-dom";
+
+import { ShieldAlert } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
 
@@ -10,6 +13,7 @@ import LoadingScreen from
 
 
 interface ProtectedRouteProps {
+
   permission?: string;
 }
 
@@ -19,13 +23,18 @@ export default function ProtectedRoute({
 }: ProtectedRouteProps) {
 
   const {
+
     isAuthenticated,
+
     isInitializing,
+
     hasPermission,
+
   } = useAuth();
 
 
   if (isInitializing) {
+
     return <LoadingScreen />;
   }
 
@@ -33,10 +42,15 @@ export default function ProtectedRoute({
   if (!isAuthenticated) {
 
     return (
+
       <Navigate
+
         to="/login"
+
         replace
+
       />
+
     );
   }
 
@@ -48,18 +62,48 @@ export default function ProtectedRoute({
 
     return (
 
-      <div className="loading-screen">
+      <section className="access-denied">
 
-        <h1>403</h1>
+        <div className="access-denied-icon">
 
-        <h2>Access denied</h2>
+          <ShieldAlert size={42} />
+
+        </div>
+
+        <span className="access-denied-code">
+          ERROR 403
+        </span>
+
+        <h1>Access denied</h1>
 
         <p>
-          You do not have permission to
-          access this resource.
+
+          You do not have the required permission
+          to access this banking resource.
+
         </p>
 
-      </div>
+        <Link
+
+          to={
+
+            hasPermission("DASHBOARD_VIEW")
+
+              ? "/dashboard"
+
+              : "/profile"
+
+          }
+
+          className="access-denied-button"
+
+        >
+
+          Return to workspace
+
+        </Link>
+
+      </section>
     );
   }
 

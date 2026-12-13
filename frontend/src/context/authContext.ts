@@ -22,6 +22,8 @@ export interface AuthContextValue {
 
   logout: () => Promise<void>;
 
+  refreshSession: () => Promise<void>;
+
   hasPermission: (
     permission: string
   ) => boolean;

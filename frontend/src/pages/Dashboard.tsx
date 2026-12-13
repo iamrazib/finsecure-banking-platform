@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 
 import {
+  getCurrentProfile,
+} from "../api/profileApi";
+
+import {
   Wallet,
   Clock3,
   CircleCheck,
@@ -47,13 +51,16 @@ const statistics = [
 
 export default function Dashboard() {
 
-  const { user, isAuthenticated } = useAuth();
+  const { user } = useAuth();
 
   const [apiStatus, setApiStatus] =
     useState<ServiceStatus>("Checking");
 
   const [dbStatus, setDbStatus] =
     useState<ServiceStatus>("Checking");
+
+  const [authStatus, setAuthStatus] =
+    useState<ServiceStatus>("Checking");  
 
   const [refreshCount, setRefreshCount] =
     useState(0);
@@ -100,6 +107,20 @@ export default function Dashboard() {
         }
       });
 
+    getCurrentProfile()
+
+  .then(() => {
+    if (!controller.signal.aborted) {
+      setAuthStatus("Connected");
+    }
+  })
+
+  .catch(() => {
+    if (!controller.signal.aborted) {
+      setAuthStatus("Unavailable");
+    }
+  });  
+
     return () => controller.abort();
 
   }, [refreshCount]);
@@ -107,8 +128,8 @@ export default function Dashboard() {
   function refreshStatus() {
 
     setApiStatus("Checking");
-
     setDbStatus("Checking");
+    setAuthStatus("Checking");
 
     setRefreshCount(
       (previous) => previous + 1
@@ -127,11 +148,9 @@ export default function Dashboard() {
       status: dbStatus,
     },
     {
-      name: "Local Authentication State",
+      name: "Authenticated API Session",
       icon: ShieldCheck,
-      status: isAuthenticated
-        ? "Connected"
-        : "Unavailable",
+      status: authStatus,
     },
   ];
 
