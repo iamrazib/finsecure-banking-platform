@@ -17,11 +17,9 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.core.config import settings
 
 from app.core.exceptions import (
-
     AuthenticationError,
-
-    AuthorizationError
-
+    AuthorizationError,
+    ResourceNotFoundError
 )
 
 from app.db.session import engine
@@ -32,64 +30,45 @@ from app.api.v1.access_test import (
     router as access_test_router
 )
 
+from app.api.v1.accounts import (
+    router as accounts_router
+)
 
 logger = logging.getLogger(__name__)
 
 
 app = FastAPI(
-
     title="FinSecure Banking API",
-
     description=(
         "Secure Digital Banking Transaction "
         "Management System"
     ),
-
     version=settings.APP_VERSION
-
 )
 
 
 # CORS configuration
 
 app.add_middleware(
-
     CORSMiddleware,
-
     allow_origins=[
-
         settings.FRONTEND_ORIGIN,
-
         settings.BACKEND_ORIGIN
-
     ],
-
     allow_credentials=True,
-
     allow_methods=[
-
         "GET",
-
         "POST",
-
         "PUT",
-
         "PATCH",
-
         "DELETE"
-
     ],
 
     allow_headers=[
-
         "Authorization",
-
         "Content-Type",
-
         "Idempotency-Key"
-
     ]
-
 )
 
 
@@ -97,29 +76,19 @@ app.add_middleware(
 
 @app.exception_handler(AuthenticationError)
 async def authentication_exception_handler(
-
     request: Request,
-
     exc: AuthenticationError
-
 ):
 
     return JSONResponse(
-
         status_code=401,
-
         content={
             "detail": exc.message
         },
-
         headers={
-
             "WWW-Authenticate": "Bearer",
-
             "Cache-Control": "no-store"
-
         }
-
     )
 
 
@@ -127,33 +96,43 @@ async def authentication_exception_handler(
 
 @app.exception_handler(AuthorizationError)
 async def authorization_exception_handler(
-
     request: Request,
-
     exc: AuthorizationError
-
 ):
 
     return JSONResponse(
-
         status_code=403,
-
         content={
             "detail": exc.message
         }
+    )
 
+
+@app.exception_handler(ResourceNotFoundError)
+async def resource_not_found_exception_handler(
+    request: Request,
+    exc: ResourceNotFoundError
+):
+
+    return JSONResponse(
+        status_code=404,
+        content={
+            "detail": exc.message
+        },
+        headers={
+            "Cache-Control": "no-store"
+        }
     )
 
 
 # Register authentication endpoints
 
 app.include_router(auth_router)
-
+app.include_router(accounts_router)
 
 # Development-only access test endpoints
 
 if settings.APP_ENV == "development":
-
     app.include_router(access_test_router)
 
 
@@ -161,13 +140,9 @@ if settings.APP_ENV == "development":
 def root():
 
     return {
-
         "application": settings.APP_NAME,
-
         "message": "Welcome to FinSecure Banking API",
-
         "version": settings.APP_VERSION
-
     }
 
 
@@ -175,11 +150,8 @@ def root():
 def health_check():
 
     return {
-
         "status": "healthy",
-
         "service": "FinSecure Backend"
-
     }
 
 
@@ -197,11 +169,8 @@ def database_health_check():
         return {
 
             "status": "healthy",
-
             "database": "connected",
-
             "service": settings.APP_NAME
-
         }
 
 
@@ -212,9 +181,6 @@ def database_health_check():
         )
 
         raise HTTPException(
-
             status_code=503,
-
             detail="Database connection unavailable"
-
         )
