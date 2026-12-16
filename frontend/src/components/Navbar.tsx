@@ -33,10 +33,19 @@ export default function Navbar({
 
   const [error, setError] = useState("");
 
-  const pageTitle =
-    navigationItems.find(
-      (item) => item.path === location.pathname
-    )?.title ?? "Workspace";
+  const matchedNavigation =
+  navigationItems.find(
+    (item) =>
+      location.pathname === item.path ||
+      location.pathname.startsWith(
+        `${item.path}/`
+      )
+  );
+
+const pageTitle =
+  location.pathname.startsWith("/accounts/")
+    ? "Accounts / Details"
+    : matchedNavigation?.title ?? "Workspace";
 
   async function handleLogout() {
 

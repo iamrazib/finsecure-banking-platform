@@ -19,6 +19,10 @@ import Profile from "./pages/Profile";
 
 import ModulePlaceholder from "./pages/ModulePlaceholder";
 
+import Accounts from "./pages/Accounts";
+
+import AccountDetails from "./pages/AccountDetails";
+
 
 export default function App() {
 
@@ -74,12 +78,12 @@ export default function App() {
 
                 <Route
                   path="/accounts"
-                  element={
-                    <ModulePlaceholder
-                      title="Accounts"
-                      description="View customer accounts, balances and account status."
-                    />
-                  }
+                  element={<Accounts />}
+                />
+
+                <Route
+                  path="/accounts/:accountId"
+                  element={<AccountDetails />}
                 />
 
               </Route>

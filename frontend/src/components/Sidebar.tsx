@@ -81,7 +81,7 @@ export default function Sidebar({
             <NavLink
               key={item.path}
               to={item.path}
-              end
+              end={item.path === "/dashboard"}
               title={item.title}
               aria-label={item.title}
               onClick={onNavigate}
