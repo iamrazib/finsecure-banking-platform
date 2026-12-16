@@ -37,7 +37,7 @@ export const navigationItems: NavigationItem[] = [
     title: "Beneficiaries",
     path: "/beneficiaries",
     icon: UsersRound,
-    permission: "TRANSACTION_CREATE",
+    permission: "BENEFICIARY_VIEW",
   },
   {
     title: "Fund Transfer",

@@ -27,26 +27,35 @@ export default function Navbar({
   const navigate = useNavigate();
 
   const { user, logout } = useAuth();
-
-  const [loggingOut, setLoggingOut] =
-    useState(false);
-
+  const [loggingOut, setLoggingOut] = useState(false);
   const [error, setError] = useState("");
 
   const matchedNavigation =
-  navigationItems.find(
-    (item) =>
-      location.pathname === item.path ||
-      location.pathname.startsWith(
-        `${item.path}/`
-      )
-  );
+    navigationItems.find(
+      (item) =>
+        location.pathname === item.path ||
+        location.pathname.startsWith(
+          `${item.path}/`
+        )
+    );
 
-const pageTitle =
-  location.pathname.startsWith("/accounts/")
-    ? "Accounts / Details"
-    : matchedNavigation?.title ?? "Workspace";
+  // Dynamic page breadcrumbs
+  const pageTitle =
+    location.pathname === "/beneficiaries/new"
+      ? "Beneficiaries / Add Beneficiary"
 
+      : location.pathname === "/beneficiaries/pending"
+        ? "Beneficiaries / Pending Approvals"
+
+        : location.pathname.startsWith("/beneficiaries/")
+          ? "Beneficiaries / Details"
+
+          : location.pathname.startsWith("/accounts/")
+            ? "Accounts / Details"
+
+            : matchedNavigation?.title ?? "Workspace";
+
+            
   async function handleLogout() {
 
     if (loggingOut) return;
@@ -55,28 +64,20 @@ const pageTitle =
     setError("");
 
     try {
-
       await logout();
-
       navigate("/login", { replace: true });
-
     } catch {
-
       setError(
         "Logout could not be completed. Please retry."
       );
-
     } finally {
-
       setLoggingOut(false);
     }
   }
 
   return (
     <header className="bank-navbar">
-
       <div className="navbar-left">
-
         <button
           type="button"
           className="navbar-menu-button"
@@ -88,19 +89,14 @@ const pageTitle =
         </button>
 
         <div className="navbar-breadcrumb">
-
           <span>Workspace</span>
-
           <span>/</span>
-
           <strong>{pageTitle}</strong>
-
         </div>
 
       </div>
 
       <div className="navbar-right">
-
         <Link
           to="/profile"
           className="navbar-profile"
@@ -111,11 +107,8 @@ const pageTitle =
           </div>
 
           <div className="navbar-user-details">
-
             <strong>{user?.username}</strong>
-
             <small>{user?.roles.join(", ")}</small>
-
           </div>
 
         </Link>

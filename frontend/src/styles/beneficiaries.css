@@ -1,0 +1,448 @@
+.beneficiary-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.beneficiary-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Summary cards */
+
+.beneficiary-summary-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.beneficiary-summary-grid
+.account-summary-card {
+    padding: 20px;
+}
+
+.beneficiary-summary-grid
+.summary-card-top svg {
+    color: #315b83;
+    flex-shrink: 0;
+}
+
+.beneficiary-summary-grid
+.account-summary-card h2 {
+    margin-bottom: 0;
+}
+
+.beneficiary-table {
+    min-width: 850px;
+}
+
+/* Beneficiary status labels */
+
+.beneficiary-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.beneficiary-status.active {
+    background: #e6f5ed;
+    color: #166544;
+}
+
+.beneficiary-status.pending {
+    background: #fff4df;
+    color: #a66b13;
+}
+
+.beneficiary-status.rejected {
+    background: #fce8eb;
+    color: #b42332;
+}
+
+.beneficiary-status.inactive {
+    background: #e9edf2;
+    color: #52677d;
+}
+
+/* Registration form */
+
+.beneficiary-form-panel {
+    max-width: 850px;
+}
+
+.beneficiary-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.beneficiary-form fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.beneficiary-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.beneficiary-field label {
+    font-size: 13px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.beneficiary-field input,
+.beneficiary-field select,
+.beneficiary-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #d9e2ec;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #20354e;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+}
+
+.beneficiary-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.beneficiary-field input:focus,
+.beneficiary-field select:focus,
+.beneficiary-field textarea:focus {
+    border-color: #315f8e;
+    box-shadow: 0 0 0 3px
+        rgba(49, 95, 142, 0.12);
+}
+
+.beneficiary-field input:disabled,
+.beneficiary-field select:disabled,
+.beneficiary-field textarea:disabled {
+    background: #f1f5f9;
+}
+
+.beneficiary-field small {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+.beneficiary-readonly {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 7px;
+    background: #f1f5f9;
+    color: #315b83;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.beneficiary-security-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #dce7f2;
+    border-radius: 8px;
+    background: #eef4fa;
+    color: #315b83;
+}
+
+.beneficiary-security-note svg {
+    flex-shrink: 0;
+}
+
+.beneficiary-security-note strong {
+    font-size: 14px;
+}
+
+.beneficiary-security-note p {
+    margin: 6px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.beneficiary-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+}
+
+/* Confirmation stage */
+
+.beneficiary-confirmation {
+    padding: 22px;
+    margin-top: 22px;
+    border: 1px solid #dce7f2;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.beneficiary-confirmation h3 {
+    color: #153c65;
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.beneficiary-confirmation p {
+    color: #52677d;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+/* Business action buttons */
+
+.beneficiary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 18px;
+    min-height: 42px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.beneficiary-button.approve {
+    background: #16805d;
+    color: #ffffff;
+}
+
+.beneficiary-button.approve:hover {
+    background: #126a4d;
+}
+
+.beneficiary-button.danger {
+    color: #b42332;
+    border-color: #e5acb3;
+    background: #ffffff;
+}
+
+.beneficiary-button.danger:hover {
+    background: #fff1f2;
+}
+
+.beneficiary-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Successful operation message */
+
+.beneficiary-success {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    border: 1px solid #b7dfcc;
+    border-radius: 8px;
+    background: #eaf7ef;
+    color: #166544;
+    font-size: 13px;
+}
+
+.beneficiary-success svg {
+    flex-shrink: 0;
+}
+
+/* Beneficiary details header */
+
+.beneficiary-hero {
+    padding: 28px;
+    border-radius: 13px;
+    background: linear-gradient(
+        125deg,
+        #102c4c,
+        #245780
+    );
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.beneficiary-hero-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.beneficiary-hero small {
+    color: #c6dcee;
+    font-size: 12px;
+}
+
+.beneficiary-hero h1 {
+    font-size: 28px;
+    margin: 12px 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.beneficiary-hero p {
+    font-size: 14px;
+    color: #d7e5f0;
+    margin: 0;
+}
+
+.beneficiary-account-pair {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    border-top: 1px solid
+        rgba(255, 255, 255, 0.20);
+    margin-top: 24px;
+    padding-top: 22px;
+}
+
+.beneficiary-account-pair > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.beneficiary-account-pair strong {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+/* Authorization history */
+
+.beneficiary-timeline {
+    padding: 6px 0;
+}
+
+.beneficiary-timeline-item {
+    display: flex;
+    position: relative;
+    gap: 18px;
+    padding-bottom: 25px;
+}
+
+.beneficiary-timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 12px;
+    bottom: 0;
+    border-left: 2px solid #dce7f2;
+}
+
+.beneficiary-timeline-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #315b83;
+    margin-top: 5px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.beneficiary-timeline-content {
+    flex: 1;
+    min-width: 0;
+    background: #f8fafc;
+    border: 1px solid #e0e7ef;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.beneficiary-timeline-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.beneficiary-timeline-heading strong {
+    color: #153c65;
+    font-size: 14px;
+}
+
+.beneficiary-timeline-content small {
+    color: #64748b;
+    font-size: 11px;
+    display: block;
+    line-height: 1.7;
+}
+
+.beneficiary-timeline-content p {
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin: 10px 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1400px) {
+
+    .beneficiary-summary-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+
+    .beneficiary-summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .beneficiary-summary-grid,
+    .beneficiary-account-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .beneficiary-hero {
+        padding: 22px;
+    }
+
+    .beneficiary-hero h1 {
+        font-size: 23px;
+    }
+
+    .beneficiary-toolbar {
+        width: 100%;
+    }
+
+    .beneficiary-confirmation {
+        padding: 15px;
+    }
+}

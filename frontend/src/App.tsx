@@ -23,15 +23,21 @@ import Accounts from "./pages/Accounts";
 
 import AccountDetails from "./pages/AccountDetails";
 
+import Beneficiaries from "./pages/Beneficiaries";
+
+import AddBeneficiary from "./pages/AddBeneficiary";
+
+import BeneficiaryDetails from "./pages/BeneficiaryDetails";
+
+import BeneficiaryApprovals from "./pages/BeneficiaryApprovals";
+
 
 export default function App() {
 
   return (
 
     <BrowserRouter>
-
       <AuthProvider>
-
         <Routes>
 
           {/* Public authentication route */}
@@ -89,6 +95,70 @@ export default function App() {
               </Route>
 
 
+              {/* Beneficiary management */}
+
+              <Route
+                element={
+                  <ProtectedRoute
+                    permission="BENEFICIARY_VIEW"
+                  />
+                }
+              >
+
+                {/* Beneficiary list */}
+
+                <Route
+                  path="/beneficiaries"
+                  element={<Beneficiaries />}
+                />
+
+
+                {/* Maker beneficiary registration */}
+
+                <Route
+                  element={
+                    <ProtectedRoute
+                      permission="BENEFICIARY_CREATE"
+                    />
+                  }
+                >
+
+                  <Route
+                    path="/beneficiaries/new"
+                    element={<AddBeneficiary />}
+                  />
+
+                </Route>
+
+
+                {/* Checker beneficiary approval queue */}
+
+                <Route
+                  element={
+                    <ProtectedRoute
+                      permission="BENEFICIARY_APPROVE"
+                    />
+                  }
+                >
+
+                  <Route
+                    path="/beneficiaries/pending"
+                    element={<BeneficiaryApprovals />}
+                  />
+
+                </Route>
+
+
+                {/* Beneficiary details */}
+
+                <Route
+                  path="/beneficiaries/:beneficiaryId"
+                  element={<BeneficiaryDetails />}
+                />
+
+              </Route>
+
+
               {/* Maker operations */}
 
               <Route
@@ -98,16 +168,6 @@ export default function App() {
                   />
                 }
               >
-
-                <Route
-                  path="/beneficiaries"
-                  element={
-                    <ModulePlaceholder
-                      title="Beneficiaries"
-                      description="Manage registered payment beneficiaries."
-                    />
-                  }
-                />
 
                 <Route
                   path="/fund-transfer"
