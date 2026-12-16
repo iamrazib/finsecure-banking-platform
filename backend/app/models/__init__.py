@@ -17,6 +17,11 @@ from app.models.transaction_limit import (
     TransactionLimit
 )
 
+from app.models.beneficiary import Beneficiary
+
+from app.models.beneficiary_action import (
+    BeneficiaryAction
+)
 
 __all__ = [
 
@@ -29,6 +34,9 @@ __all__ = [
     "Account",
     "UserAccountAccess",
     "TransactionLimit",
+
+    "Beneficiary",
+    "BeneficiaryAction",
 
     "user_roles",
     "role_permissions",

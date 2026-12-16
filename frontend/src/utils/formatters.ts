@@ -10,20 +10,15 @@ export function formatMoney(
     return "—";
   }
 
-  const [, sign, integer, fraction = ""] =
-    match;
+  const [, sign, integer, fraction = ""] = match;
 
   const formattedInteger =
-    new Intl.NumberFormat("en-BD")
-      .format(BigInt(integer));
+    new Intl.NumberFormat("en-IN").format(BigInt(integer));
 
-  const formattedFraction =
-    fraction.padEnd(2, "0");
+  const formattedFraction = fraction.padEnd(2, "0");
 
   const symbol =
-    currency === "BDT"
-      ? "৳"
-      : currency;
+    currency === "BDT" ? "৳" : currency;
 
   return (
     `${symbol} ${sign}` +
@@ -36,18 +31,12 @@ export function formatLabel(
   value: string
 ): string {
 
-  return value
-
-    .toLowerCase()
-
-    .split("_")
-
+  return value.toLowerCase().split("_")
     .map(
       (word) =>
         word.charAt(0).toUpperCase() +
         word.slice(1)
     )
-
     .join(" ");
 }
 
@@ -55,7 +44,6 @@ export function formatLabel(
 export function formatDateTime(
   value: string | null
 ): string {
-
   if (!value) {
     return "—";
   }
