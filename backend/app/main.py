@@ -34,6 +34,15 @@ from app.api.v1.accounts import (
     router as accounts_router
 )
 
+from app.api.v1.beneficiaries import (
+    router as beneficiaries_router
+)
+
+from app.core.exceptions import (
+    BusinessValidationError,
+    ConflictError
+)
+
 logger = logging.getLogger(__name__)
 
 
@@ -124,11 +133,44 @@ async def resource_not_found_exception_handler(
         }
     )
 
+@app.exception_handler(BusinessValidationError)
+async def business_validation_exception_handler(
+    request: Request,
+    exc: BusinessValidationError
+):
+
+    return JSONResponse(
+        status_code=400,
+        content={
+            "detail": exc.message
+        },
+        headers={
+            "Cache-Control": "no-store"
+        }
+    )
+
+@app.exception_handler(ConflictError)
+async def conflict_exception_handler(
+    request: Request,
+    exc: ConflictError
+):
+
+    return JSONResponse(
+        status_code=409,
+        content={
+            "detail": exc.message
+        },
+        headers={
+            "Cache-Control": "no-store"
+        }
+    )
+
 
 # Register authentication endpoints
 
 app.include_router(auth_router)
 app.include_router(accounts_router)
+app.include_router(beneficiaries_router)
 
 # Development-only access test endpoints
 
